@@ -1,0 +1,416 @@
+:root {
+  color-scheme: light;
+  --ink: #3a2119;
+  --muted: #7b6259;
+  --paper: #fffaf1;
+  --panel: rgba(255, 250, 241, 0.86);
+  --line: rgba(73, 42, 31, 0.16);
+  --mint: #8ec5a1;
+  --rose: #d66872;
+  --honey: #efb654;
+  --sky: #95bfd9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(149, 191, 217, 0.58), rgba(255, 250, 241, 0.92) 54%),
+    linear-gradient(120deg, #f6d7c0, #f8edd9 48%, #b9d8c1);
+}
+
+button {
+  font: inherit;
+}
+
+.desktop {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.pet-shell {
+  width: min(340px, calc(100vw - 28px));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: 0 24px 70px rgba(58, 33, 25, 0.18);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.status-bar {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(142, 197, 161, 0.2);
+}
+
+.pet-zone {
+  position: relative;
+  height: 292px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.76), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(246, 228, 202, 0.74));
+  user-select: none;
+  touch-action: none;
+}
+
+.pet-zone::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 74px;
+  background:
+    linear-gradient(90deg, rgba(142, 197, 161, 0.25), rgba(239, 182, 84, 0.14)),
+    linear-gradient(180deg, transparent, rgba(126, 95, 74, 0.12));
+}
+
+.speech {
+  position: absolute;
+  z-index: 5;
+  top: 28px;
+  left: 50%;
+  max-width: 230px;
+  padding: 8px 11px;
+  border: 1px solid rgba(73, 42, 31, 0.13);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 10px 28px rgba(58, 33, 25, 0.12);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  transform: translateX(-50%);
+  opacity: 1;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.speech.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 5px);
+}
+
+.shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 52px;
+  width: 116px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(58, 33, 25, 0.18);
+  filter: blur(2px);
+  transform: translateX(-50%);
+  animation: shadowPulse 1.8s ease-in-out infinite;
+}
+
+.pet {
+  position: absolute;
+  z-index: 3;
+  left: calc(50% - 78px);
+  bottom: 58px;
+  width: 156px;
+  height: 124px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  transform-origin: 50% 100%;
+  animation: idleBob 1.8s ease-in-out infinite;
+}
+
+.pet:active {
+  cursor: grabbing;
+}
+
+.pet img,
+.tail-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pet img {
+  object-fit: contain;
+  filter: drop-shadow(0 9px 0 rgba(95, 57, 39, 0.08));
+}
+
+.tail-layer {
+  background: url("assets/dog_idle.png") center / contain no-repeat;
+  clip-path: polygon(72% 67%, 100% 67%, 100% 100%, 72% 100%);
+  transform-origin: 73% 84%;
+  animation: tailWag 420ms steps(2, end) infinite;
+}
+
+.pet::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  left: 42%;
+  top: 25%;
+  width: 8px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(58, 33, 25, 0.88);
+  transform: scaleY(0);
+  transform-origin: center;
+  animation: blink 5.5s infinite;
+}
+
+.pet.is-happy {
+  animation: happyHop 580ms ease-in-out 2;
+}
+
+.pet.is-napping {
+  animation: napBreath 2.8s ease-in-out infinite;
+}
+
+.pet.is-napping .tail-layer {
+  animation-duration: 1.2s;
+}
+
+.pet.is-playing {
+  animation: spinPlay 900ms cubic-bezier(.2, .8, .2, 1) 1;
+}
+
+.sparkles {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 165px;
+  width: 150px;
+  height: 86px;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.sparkle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--honey);
+  box-shadow: 0 0 0 3px rgba(239, 182, 84, 0.18);
+  animation: sparkleRise 780ms ease-out forwards;
+}
+
+.meters {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.meters label {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: lowercase;
+}
+
+meter {
+  width: 100%;
+  height: 12px;
+}
+
+meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(58, 33, 25, 0.1);
+}
+
+meter::-webkit-meter-optimum-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--mint), var(--honey));
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+
+.controls button {
+  min-width: 0;
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 3px;
+  border: 1px solid rgba(73, 42, 31, 0.14);
+  border-radius: 8px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.controls button span {
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  color: white;
+  background: var(--rose);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.controls button:hover,
+.controls button:focus-visible {
+  border-color: rgba(73, 42, 31, 0.26);
+  background: white;
+  transform: translateY(-1px);
+}
+
+.controls .toggle[aria-pressed="true"] span {
+  background: var(--mint);
+}
+
+@keyframes idleBob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.015, 0.99);
+  }
+}
+
+@keyframes shadowPulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(0.88);
+    opacity: 0.52;
+  }
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(0);
+  }
+  94%,
+  96% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes happyHop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-23px) rotate(-4deg);
+  }
+  70% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes napBreath {
+  0%,
+  100% {
+    transform: translateY(5px) rotate(-2deg) scale(1, 0.98);
+  }
+  50% {
+    transform: translateY(0) rotate(-2deg) scale(1.02, 0.96);
+  }
+}
+
+@keyframes spinPlay {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  35% {
+    transform: rotate(-9deg) scale(1.08);
+  }
+  70% {
+    transform: rotate(8deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes sparkleRise {
+  from {
+    opacity: 1;
+    transform: translateY(18px) scale(0.75) rotate(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-38px) scale(1.25) rotate(45deg);
+  }
+}
+
+@media (max-width: 420px) {
+  .desktop {
+    padding: 14px;
+  }
+
+  .pet-zone {
+    height: 270px;
+  }
+
+  .controls {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

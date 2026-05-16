@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tiny Dog Pet</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="desktop" aria-label="Tiny desktop pet playground">
+      <section class="pet-shell" aria-label="Animated dog companion">
+        <div class="status-bar" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="petMood">cozy</span>
+        </div>
+
+        <div class="pet-zone" id="petZone">
+          <div class="speech" id="speech">hi. i live here now.</div>
+          <div class="shadow"></div>
+          <button class="pet" id="pet" type="button" aria-label="Pet the dog">
+            <span class="tail-layer" aria-hidden="true"></span>
+            <img src="assets/dog_idle.png" alt="Pixel art brown dog sitting">
+          </button>
+          <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+        </div>
+
+        <div class="meters" aria-label="Pet needs">
+          <label>
+            <span>snacks</span>
+            <meter id="snackMeter" min="0" max="100" value="74">74</meter>
+          </label>
+          <label>
+            <span>cuddles</span>
+            <meter id="cuddleMeter" min="0" max="100" value="86">86</meter>
+          </label>
+        </div>
+
+        <div class="controls" aria-label="Pet actions">
+          <button id="feedButton" type="button" title="Give snack" aria-label="Give snack">
+            <span aria-hidden="true">+</span>
+            Snack
+          </button>
+          <button id="playButton" type="button" title="Play" aria-label="Play">
+            <span aria-hidden="true">></span>
+            Play
+          </button>
+          <button id="napButton" type="button" title="Nap" aria-label="Nap">
+            <span aria-hidden="true">-</span>
+            Nap
+          </button>
+          <button id="wanderButton" type="button" class="toggle" aria-pressed="true" title="Toggle wandering" aria-label="Toggle wandering">
+            <span aria-hidden="true">~</span>
+            Wander
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
